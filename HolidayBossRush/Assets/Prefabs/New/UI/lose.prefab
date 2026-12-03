@@ -211,7 +211,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Good Job
+  m_text: 'Defeated!
+
+    Try again?'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 687b1ff807ee1b446a4995bd8692f9a4, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

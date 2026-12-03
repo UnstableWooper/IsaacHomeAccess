@@ -48,7 +48,6 @@ public class newPlayerHealth : MonoBehaviour
     public List<LetterScore> GradeTier;
     private void Update()
     {
-        PlayerGun playerGun = FindObjectOfType<PlayerGun>().GetComponent<PlayerGun>();
 
         timer += Time.deltaTime;
 
@@ -86,6 +85,7 @@ public class newPlayerHealth : MonoBehaviour
     }
     private void Start()
     {
+        PlayerGun playerGun = FindObjectOfType<PlayerGun>().GetComponent<PlayerGun>();
         _boss = GameObject.FindGameObjectWithTag("Boss");
         _bossHp = _boss.GetComponent<BossHP>();
         winSprite.SetActive(false);
@@ -154,8 +154,8 @@ public class newPlayerHealth : MonoBehaviour
     private void lose()
     {
         PlayerGun playerGun = FindObjectOfType<PlayerGun>().GetComponent<PlayerGun>();
-        int bossHits = playerGun.TotalHits;
-        int playerShots = playerGun.Shots;
+        float bossHits = playerGun.TotalHits;
+        float playerShots = playerGun.Shots;
         if (playerShots != 0)
             totalAccuracy = Mathf.RoundToInt((bossHits / playerShots) * 100);
         loseSprite.SetActive(true);
@@ -187,7 +187,7 @@ public class newPlayerHealth : MonoBehaviour
             PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "GradeTracker", finalGrade.ToString());
             PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "TimeTracker", timeSpan.ToString(@"mm\:ss"));
             PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "HealthTracker", health.ToString());
-            PlayerPrefs.SetString("Scene" + SceneManager.sceneCount.ToString() + "AccuracyTracker", totalAccuracy.ToString());
+            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "AccuracyTracker", totalAccuracy.ToString());
         }
 
         winText.text = 
