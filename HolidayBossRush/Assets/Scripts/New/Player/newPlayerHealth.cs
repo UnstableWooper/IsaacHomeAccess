@@ -180,21 +180,28 @@ public class newPlayerHealth : MonoBehaviour
 
         TimeSpan timeSpan = TimeSpan.FromSeconds(Mathf.RoundToInt(timer));
 
-        if(ScorePercentage >= PlayerPrefs.GetInt("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "ScorePercentageTracker") || SceneManager.GetActiveScene().buildIndex.ToString() == "")
+        if(ScorePercentage >= PlayerPrefs.GetInt("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "ScorePercentageTracker")
+            || SceneManager.GetActiveScene().buildIndex.ToString() == "")
         {
 
-            PlayerPrefs.SetInt("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "ScorePercentageTracker", ScorePercentage);
-            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "GradeTracker", finalGrade.ToString());
-            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "TimeTracker", timeSpan.ToString(@"mm\:ss"));
-            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "HealthTracker", health.ToString());
-            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString() + "AccuracyTracker", totalAccuracy.ToString());
+            PlayerPrefs.SetInt("Scene" + SceneManager.GetActiveScene().buildIndex.ToString()
+                + "ScorePercentageTracker", ScorePercentage);
+            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString()
+                + "GradeTracker", finalGrade.ToString());
+            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString()
+                + "TimeTracker", timeSpan.ToString(@"mm\:ss"));
+            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString()
+                + "HealthTracker", health.ToString());
+            PlayerPrefs.SetString("Scene" + SceneManager.GetActiveScene().buildIndex.ToString()
+                + "AccuracyTracker", totalAccuracy.ToString());
+            PlayerPrefs.Save();
         }
 
-        winText.text = 
-            $"Time...........{timeSpan.ToString(@"mm\:ss")}s\n" +
-            $"HP Bonus.......{health}/{5}\n"+
-            $"Accuracy.......{totalAccuracy}\n"+
-            $"GRADE...{finalGrade}";
+            winText.text =
+                $"Time...........{timeSpan.ToString(@"mm\:ss")}s\n" +
+                $"HP Bonus.......{health}/{5}\n" +
+                $"Accuracy.......{totalAccuracy}\n" +
+                $"GRADE...{finalGrade}";
 
         yield return new WaitForSeconds(2f);
 

@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
-using TMPro;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 namespace SlimUI.ModernMenu{
 	public class UIMenuManager : MonoBehaviour {
@@ -286,15 +286,15 @@ namespace SlimUI.ModernMenu{
 
         public void ResetScores()
         {
-			for (int i = 1; i < 7; i++)
+			for (int i = 1; i < SceneManager.sceneCount + 1; i++)
             {
+				PlayerPrefs.SetInt("Scene" + i + "ScorePercentageTracker", 0);
 				PlayerPrefs.SetString("Scene" + i + "GradeTracker", "" );
 				PlayerPrefs.SetString("Scene" + i + "TimeTracker", "");
 				PlayerPrefs.SetString("Scene" + i + "HealthTracker", "");
 				PlayerPrefs.SetString("Scene" + i + "AccuracyTracker", "");
-			}
-
-
+                PlayerPrefs.Save();
+            }
 		}
     }
 }
